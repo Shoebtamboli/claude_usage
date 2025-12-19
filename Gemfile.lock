@@ -308,7 +308,6 @@ PLATFORMS
 DEPENDENCIES
   claude_usage!
   irb
-  rails (~> 8.0.0)
   rake (~> 13.0)
   rspec (~> 3.0)
   rspec-rails (~> 6.0)

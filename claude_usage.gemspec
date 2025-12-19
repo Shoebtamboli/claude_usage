@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description = "A Rails engine for monitoring Claude Code usage, calculating costs using LiteLLM pricing, and displaying usage analytics in your Rails app"
   spec.homepage = "https://github.com/Shoebtamboli/claude_usage"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.0.0"
+  spec.required_ruby_version = ">= 3.1.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = spec.homepage
