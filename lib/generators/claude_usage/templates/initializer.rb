@@ -2,14 +2,14 @@
 
 ClaudeUsage.configure do |config|
   # Project name - AUTO-DETECTED from Rails.root by default
-  # 
+  #
   # Claude Code stores projects using the full absolute path with dashes, like:
   # /Users/name/projects/myapp → -Users-name-projects-myapp
   #
   # The gem automatically detects this, so you usually don't need to set it manually.
-  # 
+  #
   # Only uncomment if auto-detection fails or you need a custom name:
-  # config.project_name = "-Users-shoebtamboli-Desktop-github-ecommerce"
+  # config.project_name = "<%= @detected_project_name %>"
   #
   # To see what's auto-detected, run: rake claude_usage:show_project
 
@@ -27,7 +27,7 @@ ClaudeUsage.configure do |config|
 
   # Offline mode (use cached pricing only, recommended for production)
   # config.offline_mode = false
-  
+
   # SSL verification (disabled by default for macOS compatibility)
   # Enable in production if your certificates are up-to-date
   # config.verify_ssl = false
