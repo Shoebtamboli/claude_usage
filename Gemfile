@@ -5,6 +5,10 @@ source "https://rubygems.org"
 # Specify your gem's dependencies in claude_usage.gemspec
 gemspec
 
+# Support for testing against specific Rails versions
+rails_version = ENV.fetch('RAILS_VERSION', '8.0')
+gem 'rails', "~> #{rails_version}.0"
+
 gem "irb"
 gem "rake", "~> 13.0"
 

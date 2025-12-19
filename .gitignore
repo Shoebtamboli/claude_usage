@@ -15,7 +15,8 @@
 
 # RuboCop cache
 .rubocop-*
-
+.env
+-.env.*.local
 # IDE
 .vscode/
 .idea/
