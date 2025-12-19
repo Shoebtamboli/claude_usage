@@ -1,10 +1,16 @@
 # ClaudeUsage 🤖
 
+[![CI](https://github.com/Shoebtamboli/claude_usage/actions/workflows/main.yml/badge.svg)](https://github.com/Shoebtamboli/claude_usage/actions/workflows/main.yml)
+[![Gem Version](https://badge.fury.io/rb/claude_usage.svg)](https://badge.fury.io/rb/claude_usage)
+[![codecov](https://codecov.io/gh/Shoebtamboli/claude_usage/branch/main/graph/badge.svg)](https://codecov.io/gh/Shoebtamboli/claude_usage)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
+
 A Rails engine for tracking Claude Code token usage and costs in your Rails applications. Get real-time insights into your Claude Code usage with automatic cost calculation using LiteLLM pricing data.
 
 ## Features
 
 ✅ **Automatic Usage Tracking** - Reads Claude Code JSONL logs automatically  
+✅ **Auto-Detection** - Automatically detects project name from Rails.root  
 ✅ **LiteLLM Pricing Integration** - Fetches up-to-date pricing from LiteLLM API  
 ✅ **Tiered Pricing Support** - Handles 200k+ token tiered pricing  
 ✅ **Cache Token Tracking** - Tracks cache creation and read tokens  

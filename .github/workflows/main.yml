@@ -1,29 +1,110 @@
-name: Ruby
+name: CI
 
 on:
   push:
     branches:
       - main
-
+      - feat-*
   pull_request:
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
-    name: Ruby ${{ matrix.ruby }}
+    name: Ruby ${{ matrix.ruby }} / Rails ${{ matrix.rails }}
     strategy:
+      fail-fast: false
       matrix:
         ruby:
-          - '3.4.7'
+          - '3.0'
+          - '3.1'
+          - '3.2'
+          - '3.3'
+          - '3.4'
+        rails:
+          - '6.1'
+          - '7.0'
+          - '7.1'
+          - '8.0'
+        exclude:
+          # Rails 8.0 requires Ruby 3.1+
+          - ruby: '3.0'
+            rails: '8.0'
 
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
+          bundler-cache: false
+
+      - name: Install dependencies
+        env:
+          RAILS_VERSION: ${{ matrix.rails }}
+        run: |
+          gem install bundler
+          bundle install --jobs 4 --retry 3
+
+      - name: Run tests
+        run: bundle exec rspec --format documentation
+
+      - name: Run spec with coverage
+        if: matrix.ruby == '3.4' && matrix.rails == '8.0'
+        env:
+          COVERAGE: true
+        run: |
+          echo "Running tests with coverage on Ruby ${{ matrix.ruby }} / Rails ${{ matrix.rails }}"
+          bundle exec rspec --format documentation
+
+      - name: Upload coverage to Codecov
+        if: matrix.ruby == '3.4' && matrix.rails == '8.0'
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage/.resultset.json
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+
+  lint:
+    runs-on: ubuntu-latest
+    name: RuboCop
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
           bundler-cache: true
-      - name: Run the default task
-        run: bundle exec rake
+
+      - name: Install RuboCop
+        run: gem install rubocop rubocop-rspec
+
+      - name: Run RuboCop
+        run: rubocop --parallel
+        continue-on-error: true
+
+  build:
+    runs-on: ubuntu-latest
+    name: Build Gem
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+
+      - name: Build gem
+        run: gem build claude_usage.gemspec
+
+      - name: Upload gem artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude_usage-gem
+          path: claude_usage-*.gem
+          retention-days: 5

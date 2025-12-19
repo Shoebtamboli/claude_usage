@@ -13,3 +13,19 @@
 # Built gems
 *.gem
 
+# RuboCop cache
+.rubocop-*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Bundler
+vendor/bundle/
+
+# Logs
+*.log

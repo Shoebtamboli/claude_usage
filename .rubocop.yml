@@ -1,0 +1,59 @@
+AllCops:
+  TargetRubyVersion: 3.0
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - 'bin/**/*'
+    - 'vendor/**/*'
+    - 'node_modules/**/*'
+
+# Gem-specific configurations
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+# Style preferences
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+
+Style/Documentation:
+  Enabled: false # We have separate documentation
+
+# Metrics - reasonable defaults for gem code
+Metrics/MethodLength:
+  Max: 20
+  Exclude:
+    - 'lib/tasks/**/*'
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - 'lib/tasks/**/*'
+    - 'Rakefile'
+
+Metrics/AbcSize:
+  Max: 20
+  Exclude:
+    - 'lib/tasks/**/*'
+
+# Layout
+Layout/LineLength:
+  Max: 120
+  Exclude:
+    - 'spec/**/*'
+
+# Naming
+Naming/VariableNumber:
+  Enabled: false
+
+# RSpec-specific (if rubocop-rspec is installed)
+RSpec/ExampleLength:
+  Max: 15
+
+RSpec/MultipleExpectations:
+  Max: 5
+
+RSpec/NestedGroups:
+  Max: 4

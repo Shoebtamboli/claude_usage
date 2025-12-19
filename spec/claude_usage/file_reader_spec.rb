@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+require 'tmpdir'
+require 'fileutils'
+
 RSpec.describe ClaudeUsage::FileReader do
   let(:project_name) { "test-project" }
   let(:reader) { described_class.new(project_name: project_name) }

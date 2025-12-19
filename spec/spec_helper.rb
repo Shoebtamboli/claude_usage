@@ -1,5 +1,16 @@
 # frozen_string_literal: true
 
+# Code coverage
+if ENV['COVERAGE']
+  require 'simplecov'
+  SimpleCov.start do
+    add_filter '/spec/'
+    add_filter '/vendor/'
+    enable_coverage :branch
+    minimum_coverage line: 80, branch: 60
+  end
+end
+
 require 'bundler/setup'
 
 # Only load specific gems, not the whole gem (which would require Rails)
