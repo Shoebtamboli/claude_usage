@@ -24,12 +24,16 @@ class SimpleCache
     @store = {}
   end
 
-  def fetch(key, expires_in: nil)
+  def fetch(key, expires_in: nil) # rubocop:disable Lint/UnusedMethodArgument
     @store[key] ||= yield
   end
 
   def read(key)
     @store[key]
+  end
+
+  def write(key, value, expires_in: nil) # rubocop:disable Lint/UnusedMethodArgument
+    @store[key] = value
   end
 
   def delete(key)
