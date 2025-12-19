@@ -9,3 +9,24 @@
 
 # rspec failure tracking
 .rspec_status
+
+# Built gems
+*.gem
+
+# RuboCop cache
+.rubocop-*
+.env
+-.env.*.local
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Bundler
+vendor/bundle/
+
+# Logs
+*.log

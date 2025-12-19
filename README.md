@@ -1,38 +1,186 @@
-# ClaudeUsage
+# ClaudeUsage 🤖
 
-TODO: Delete this and the text below, and describe your gem
+[![CI](https://github.com/Shoebtamboli/claude_usage/actions/workflows/main.yml/badge.svg)](https://github.com/Shoebtamboli/claude_usage/actions/workflows/main.yml)
+[![Gem Version](https://badge.fury.io/rb/claude_usage.svg)](https://badge.fury.io/rb/claude_usage)
+[![codecov](https://codecov.io/gh/Shoebtamboli/claude_usage/branch/main/graph/badge.svg)](https://codecov.io/gh/Shoebtamboli/claude_usage)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/claude_usage`. To experiment with that code, run `bin/console` for an interactive prompt.
+A Rails engine for tracking Claude Code token usage and costs in your Rails applications. Get real-time insights into your Claude Code usage with automatic cost calculation using LiteLLM pricing data.
+
+## Features
+
+✅ **Automatic Usage Tracking** - Reads Claude Code JSONL logs automatically  
+✅ **Auto-Detection** - Automatically detects project name from Rails.root  
+✅ **LiteLLM Pricing Integration** - Fetches up-to-date pricing from LiteLLM API  
+✅ **Tiered Pricing Support** - Handles 200k+ token tiered pricing  
+✅ **Cache Token Tracking** - Tracks cache creation and read tokens  
+✅ **Beautiful Web UI** - Modern, responsive interface for viewing usage  
+✅ **JSON API** - Programmatic access to usage data  
+✅ **Rake Tasks** - CLI commands for quick reports  
+✅ **Zero Configuration** - Works out of the box with sensible defaults
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add this line to your application's Gemfile:
 
-Install the gem and add to the application's Gemfile by executing:
-
-```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```ruby
+gem 'claude_usage'
 ```
 
-If bundler is not being used to manage dependencies, install the gem by executing:
+And then execute:
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+bundle install
+```
+
+Or install it yourself as:
+
+```bash
+gem install claude_usage
+```
+
+## Quick Start
+
+After installing the gem, run the generator:
+
+```bash
+rails generate claude_usage:install
+```
+
+**IMPORTANT:** Verify your setup immediately:
+
+```bash
+rake claude_usage:show_project
+```
+
+This command will:
+- Show which project is being tracked
+- List all available Claude Code projects
+- Indicate if data files exist
+- Provide solutions if no data is found
+
+If the project name doesn't match, update `config/initializers/claude_usage.rb`:
+
+```ruby
+ClaudeUsage.configure do |config|
+  config.project_name = "actual-project-name"  # From show_project output
+end
+```
+
+Start your Rails server and visit:
+
+```
+http://localhost:3000/claude-usage
 ```
 
 ## Usage
 
-TODO: Write usage instructions here
+### Web Interface
+
+Visit `http://localhost:3000/claude-usage` to see:
+- Total usage statistics
+- Daily breakdown of token usage
+- Cost calculations
+- Model usage information
+
+### JSON API
+
+Access usage data programmatically:
+
+```bash
+curl http://localhost:3000/claude-usage/json
+```
+
+### Rake Tasks
+
+```bash
+# Show daily usage report
+rake claude_usage:daily
+
+# Show total usage
+rake claude_usage:total
+
+# Clear pricing cache
+rake claude_usage:clear_cache
+
+# Show which project is being tracked and list all available projects
+rake claude_usage:show_project
+
+# Debug pricing issues (helps diagnose $0 cost problems)
+rake claude_usage:debug_pricing
+```
+
+### Programmatic Access
+
+```ruby
+# In your Rails app
+aggregator = ClaudeUsage::UsageAggregator.new
+totals = aggregator.total_usage
+daily = aggregator.daily_usage
+
+# Access specific data
+puts "Total cost: $#{totals[:total_cost]}"
+puts "Total tokens: #{totals[:total_tokens]}"
+puts "Models used: #{totals[:models_used].join(', ')}"
+```
+
+## Configuration
+
+You can customize the behavior in `config/initializers/claude_usage.rb`:
+
+```ruby
+ClaudeUsage.configure do |config|
+  # Project name - defaults to Rails.root.basename
+  config.project_name = "my-rails-app"
+
+  # Custom Claude paths (optional)
+  config.claude_paths = [
+    File.expand_path("~/.config/claude/projects"),
+    File.expand_path("~/.claude/projects")
+  ]
+
+  # Pricing cache expiry (default: 1 hour)
+  config.cache_expiry = 1.hour
+
+  # Offline mode (use cached pricing only)
+  config.offline_mode = false
+end
+```
+
+### Configuration Options
+
+- **`project_name`** - The Claude Code project name to track (defaults to Rails app name)
+- **`claude_paths`** - Array of paths to search for Claude Code logs
+- **`cache_expiry`** - How long to cache LiteLLM pricing data (default: 1 hour)
+- **`offline_mode`** - Use only cached pricing data without fetching from API
+
+## How It Works
+
+1. **Reads JSONL Files** - Scans `~/.config/claude/projects/{project_name}/` for usage logs
+2. **Fetches Pricing** - Gets current pricing from [LiteLLM](https://github.com/BerriAI/litellm)
+3. **Calculates Costs** - Applies tiered pricing (200k+ tokens) and cache pricing
+4. **Displays Results** - Shows usage in web UI, JSON API, or CLI
+
+## Data Location
+
+Claude Code stores usage data at:
+```
+~/.config/claude/projects/{your-project-name}/{sessionId}.jsonl
+```
+
+The gem automatically detects your Rails app name and looks for matching Claude Code projects.
+
+**Troubleshooting:** If no data is found, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed solutions.
 
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+To install this gem onto your local machine, run `bundle exec rake install`.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/claude_usage. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/[USERNAME]/claude_usage/blob/main/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/Shoebtamboli/claude_usage. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/Shoebtamboli/claude_usage/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -40,4 +188,21 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in the ClaudeUsage project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/[USERNAME]/claude_usage/blob/main/CODE_OF_CONDUCT.md).
+Everyone interacting in the ClaudeUsage project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/Shoebtamboli/claude_usage/blob/main/CODE_OF_CONDUCT.md).
+
+## Acknowledgments
+
+- Pricing data from [LiteLLM](https://github.com/BerriAI/litellm)
+- Inspired by the need to track AI development costs
+
+## Support
+
+If you find this gem useful, please consider:
+- ⭐ Starring the repository
+- 🐛 Reporting bugs
+- 💡 Suggesting new features
+- 🤝 Contributing code
+
+---
+
+Made with ❤️ for Rails developers using Claude Code

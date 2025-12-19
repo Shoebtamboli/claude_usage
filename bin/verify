@@ -1,0 +1,75 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Quick verification script for claude_usage gem development
+
+puts "🔍 Claude Usage Gem - Installation Verification"
+puts "=" * 60
+
+# Check Ruby version
+puts "\n✓ Ruby Version: #{RUBY_VERSION}"
+
+# Check if we're in the gem directory
+unless File.exist?('claude_usage.gemspec')
+  puts "❌ Error: Not in claude_usage gem directory"
+  exit 1
+end
+
+puts "✓ In claude_usage gem directory"
+
+# Check required files
+required_files = [
+  'lib/claude_usage.rb',
+  'lib/claude_usage/engine.rb',
+  'lib/claude_usage/file_reader.rb',
+  'lib/claude_usage/litellm_pricing_fetcher.rb',
+  'lib/claude_usage/cost_calculator.rb',
+  'lib/claude_usage/usage_aggregator.rb',
+  'app/controllers/claude_usage/application_controller.rb',
+  'app/controllers/claude_usage/usage_controller.rb',
+  'app/views/claude_usage/usage/index.html.erb',
+  'config/routes.rb',
+  'lib/generators/claude_usage/install_generator.rb',
+  'lib/tasks/claude_usage_tasks.rake'
+]
+
+missing_files = required_files.reject { |f| File.exist?(f) }
+
+if missing_files.empty?
+  puts "✓ All required files present (#{required_files.size} files)"
+else
+  puts "❌ Missing files:"
+  missing_files.each { |f| puts "   - #{f}" }
+  exit 1
+end
+
+# Check if bundle install was run
+if File.exist?('Gemfile.lock')
+  puts "✓ Dependencies installed (Gemfile.lock present)"
+else
+  puts "⚠️  Warning: Run 'bundle install' to install dependencies"
+end
+
+# Check if gem can be built
+if File.exist?('claude_usage-0.1.0.gem')
+  puts "✓ Gem built successfully (claude_usage-0.1.0.gem)"
+else
+  puts "ℹ️  Note: Run 'gem build claude_usage.gemspec' to build the gem"
+end
+
+puts "\n" + "=" * 60
+puts "📦 Gem Structure Summary:"
+puts "   - Service Objects: 4 (FileReader, Pricing, Calculator, Aggregator)"
+puts "   - Controllers: 2 (Application, Usage)"
+puts "   - Views: 1 (index.html.erb)"
+puts "   - Rake Tasks: 4 (daily, total, clear_cache, show_project)"
+puts "   - Generator: 1 (install)"
+
+puts "\n🚀 Next Steps:"
+puts "   1. Run tests: bundle exec rspec"
+puts "   2. Test in Rails app: Add to Gemfile with path option"
+puts "   3. Run generator: rails generate claude_usage:install"
+puts "   4. Visit: http://localhost:3000/claude-usage"
+
+puts "\n✅ Gem structure verification complete!"
+puts "=" * 60
