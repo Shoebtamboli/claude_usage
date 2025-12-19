@@ -1,5 +1,5 @@
 AllCops:
-  TargetRubyVersion: 3.0
+  TargetRubyVersion: 3.2
   NewCops: enable
   SuggestExtensions: false
   Exclude:
@@ -47,13 +47,3 @@ Layout/LineLength:
 # Naming
 Naming/VariableNumber:
   Enabled: false
-
-# RSpec-specific (if rubocop-rspec is installed)
-RSpec/ExampleLength:
-  Max: 15
-
-RSpec/MultipleExpectations:
-  Max: 5
-
-RSpec/NestedGroups:
-  Max: 4
