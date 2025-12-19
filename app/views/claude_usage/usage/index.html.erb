@@ -11,17 +11,16 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #f9fafb;
       min-height: 100vh;
       padding: 2rem;
     }
 
     h1 {
-      color: white;
+      color: #111827;
       text-align: center;
       margin-bottom: 2rem;
       font-size: 2.5rem;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
     }
 
     .container {
@@ -86,7 +85,7 @@
     }
 
     thead {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #374151;
       color: white;
     }
 
@@ -142,21 +141,20 @@
 
     .footer {
       text-align: center;
-      color: white;
+      color: #6b7280;
       margin-top: 2rem;
-      opacity: 0.8;
       font-size: 0.875rem;
     }
 
     .footer a {
-      color: white;
+      color: #4f46e5;
       text-decoration: underline;
     }
 
     .api-link {
       display: inline-block;
-      background: white;
-      color: #667eea;
+      background: #4f46e5;
+      color: white;
       padding: 0.75rem 1.5rem;
       border-radius: 8px;
       text-decoration: none;
@@ -169,7 +167,7 @@
     }
 
     .api-link:hover {
-      background: #f3f4f6;
+      background: #4338ca;
       transform: translateY(-2px);
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
@@ -199,7 +197,7 @@
 </head>
 <body>
   <div class="container">
-    <h1>🤖 Claude Code Usage Report</h1>
+    <h1>Claude Code Usage Report</h1>
     
     <% if @error %>
       <div class="error">
