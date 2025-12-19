@@ -68,13 +68,14 @@ module ClaudeUsage
   class Error < StandardError; end
 
   class Configuration
-    attr_accessor :project_name, :claude_paths, :cache_expiry, :offline_mode
+    attr_accessor :project_name, :claude_paths, :cache_expiry, :offline_mode, :verify_ssl
 
     def initialize
       @project_name = nil
       @claude_paths = nil
       @cache_expiry = 3600
       @offline_mode = false
+      @verify_ssl = false
     end
   end
 

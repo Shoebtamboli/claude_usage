@@ -6,15 +6,8 @@ require 'json'
 module ClaudeUsage
   class LiteLLMPricingFetcher
     include HTTParty
-    
-    LITELLM_PRICING_URL = 'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json'
 
-    PROVIDER_PREFIXES = [
-      'anthropic/',
-      'openai/',
-      'azure/',
-      'openrouter/openai/'
-    ].freeze
+    LITELLM_PRICING_URL = 'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json'
 
     def initialize(offline: nil)
       @offline = offline.nil? ? ClaudeUsage.configuration.offline_mode : offline
@@ -24,9 +17,7 @@ module ClaudeUsage
       cache_key = 'claude_usage/litellm_pricing_data'
       cache_expiry = ClaudeUsage.configuration.cache_expiry
 
-      if @offline
-        return Rails.cache.read(cache_key) || {}
-      end
+      return Rails.cache.read(cache_key) || {} if @offline
 
       Rails.cache.fetch(cache_key, expires_in: cache_expiry) do
         fetch_from_litellm
@@ -35,7 +26,7 @@ module ClaudeUsage
 
     def get_model_pricing(model_name, debug: false)
       return nil if model_name.nil? || model_name.empty?
-      
+
       pricing_data = fetch_pricing_data
       debug_info = { tried: [], fallbacks: [] } if debug
 
@@ -90,8 +81,8 @@ module ClaudeUsage
     private
 
     def fetch_from_litellm
-      logger.info "Fetching pricing from LiteLLM..."
-      
+      logger.info 'Fetching pricing from LiteLLM...'
+
       # HTTParty configuration with configurable SSL verification
       # Note: verify_ssl defaults to false for macOS compatibility
       # Users can enable it via: config.verify_ssl = true
@@ -99,7 +90,7 @@ module ClaudeUsage
         timeout: 30,
         verify: ClaudeUsage.configuration.verify_ssl
       }
-      
+
       response = self.class.get(LITELLM_PRICING_URL, options)
 
       if response.success?
@@ -107,7 +98,7 @@ module ClaudeUsage
         raw_data = JSON.parse(response.body)
         parsed_data = parse_pricing_data(raw_data)
         logger.info "Successfully fetched pricing for #{parsed_data.keys.size} models"
-        
+
         # Log if our specific models are found
         ['claude-haiku-4-5-20251001', 'claude-sonnet-4-5-20250929'].each do |model|
           if parsed_data.key?(model)
@@ -116,7 +107,7 @@ module ClaudeUsage
             logger.warn "❌ Missing pricing for #{model}"
           end
         end
-        
+
         parsed_data
       else
         logger.error "Failed to fetch LiteLLM pricing: HTTP #{response.code}"
