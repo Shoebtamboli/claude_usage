@@ -41,9 +41,25 @@ After installing the gem, run the generator:
 rails generate claude_usage:install
 ```
 
-This will create:
-- `config/initializers/claude_usage.rb` - Configuration file
-- Auto-mount routes at `/claude-usage`
+**IMPORTANT:** Verify your setup immediately:
+
+```bash
+rake claude_usage:show_project
+```
+
+This command will:
+- Show which project is being tracked
+- List all available Claude Code projects
+- Indicate if data files exist
+- Provide solutions if no data is found
+
+If the project name doesn't match, update `config/initializers/claude_usage.rb`:
+
+```ruby
+ClaudeUsage.configure do |config|
+  config.project_name = "actual-project-name"  # From show_project output
+end
+```
 
 Start your Rails server and visit:
 
@@ -81,8 +97,11 @@ rake claude_usage:total
 # Clear pricing cache
 rake claude_usage:clear_cache
 
-# Show which project is being tracked
+# Show which project is being tracked and list all available projects
 rake claude_usage:show_project
+
+# Debug pricing issues (helps diagnose $0 cost problems)
+rake claude_usage:debug_pricing
 ```
 
 ### Programmatic Access
@@ -144,6 +163,8 @@ Claude Code stores usage data at:
 ```
 
 The gem automatically detects your Rails app name and looks for matching Claude Code projects.
+
+**Troubleshooting:** If no data is found, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed solutions.
 
 ## Development
 
