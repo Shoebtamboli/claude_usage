@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Claude Code Usage Report</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .error {
+      background: #fee;
+      border: 2px solid #f66;
+      color: #c33;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .totals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .stat-value.cost {
+      color: #10b981;
+    }
+
+    table {
+      width: 100%;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.875rem;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    .date-cell {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .number-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cost-cell {
+      text-align: right;
+      font-weight: bold;
+      color: #10b981;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .model-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #4338ca;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin: 0.125rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: white;
+      margin-top: 2rem;
+      opacity: 0.8;
+      font-size: 0.875rem;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .api-link {
+      display: inline-block;
+      background: white;
+      color: #667eea;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 1rem auto;
+      display: block;
+      text-align: center;
+      max-width: 200px;
+      transition: all 0.2s;
+    }
+
+    .api-link:hover {
+      background: #f3f4f6;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .totals-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 0.875rem;
+      }
+
+      th, td {
+        padding: 0.75rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 Claude Code Usage Report</h1>
+    
+    <% if @error %>
+      <div class="error">
+        <strong>Error:</strong> <%= @error %>
+      </div>
+    <% else %>
+      <div class="totals-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Cost</div>
+          <div class="stat-value cost">$<%= sprintf('%.4f', @totals[:total_cost] || 0) %></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Total Tokens</div>
+          <div class="stat-value"><%= (@totals[:total_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Input Tokens</div>
+          <div class="stat-value"><%= (@totals[:total_input_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Output Tokens</div>
+          <div class="stat-value"><%= (@totals[:total_output_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Cache Creation</div>
+          <div class="stat-value"><%= (@totals[:total_cache_creation_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Cache Read</div>
+          <div class="stat-value"><%= (@totals[:total_cache_read_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Days Active</div>
+          <div class="stat-value"><%= @totals[:days_active] || 0 %></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Models Used</div>
+          <div class="stat-value"><%= (@totals[:models_used] || []).size %></div>
+        </div>
+      </div>
+
+      <% if @daily_usage.any? %>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th style="text-align: right;">Input</th>
+              <th style="text-align: right;">Output</th>
+              <th style="text-align: right;">Cache Create</th>
+              <th style="text-align: right;">Cache Read</th>
+              <th style="text-align: right;">Total Tokens</th>
+              <th style="text-align: right;">Cost</th>
+              <th style="text-align: right;">Requests</th>
+              <th>Models</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @daily_usage.each do |day| %>
+              <tr>
+                <td class="date-cell"><%= day[:date].strftime('%Y-%m-%d') %></td>
+                <td class="number-cell"><%= day[:input_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
+                <td class="number-cell"><%= day[:output_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
+                <td class="number-cell"><%= day[:cache_creation_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
+                <td class="number-cell"><%= day[:cache_read_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
+                <td class="number-cell"><%= day[:total_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
+                <td class="cost-cell">$<%= sprintf('%.4f', day[:cost]) %></td>
+                <td class="number-cell"><%= day[:request_count] %></td>
+                <td>
+                  <% day[:models_used].each do |model| %>
+                    <span class="model-badge"><%= model %></span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="error">
+          <strong>No usage data found.</strong> Make sure you have Claude Code usage logs at ~/.config/claude/projects/
+        </div>
+      <% end %>
+
+      <a href="<%= claude_usage_engine.json_path %>" class="api-link">📊 View JSON API</a>
+
+      <div class="footer">
+        <p>Powered by <strong>claude_usage</strong> gem | Pricing from <a href="https://github.com/BerriAI/litellm" target="_blank">LiteLLM</a></p>
+      </div>
+    <% end %>
+  </div>
+</body>
+</html>
