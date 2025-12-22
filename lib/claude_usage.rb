@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'claude_usage/version'
+require_relative 'claude_usage/project_name_resolver'
 
 # Only require engine if Rails is defined
 require_relative 'claude_usage/engine' if defined?(Rails)
@@ -23,13 +24,7 @@ module ClaudeUsage
     # Auto-detect project name from Rails.root
     # Converts: /Users/name/projects/myapp → -Users-name-projects-myapp
     def resolved_project_name
-      return @project_name if @project_name
-
-      return unless defined?(Rails) && Rails.root
-
-      # Claude Code uses the absolute path with dashes as the folder name
-      # Remove leading slash, then replace remaining slashes with dashes, then prepend dash
-      Rails.root.to_s.sub(%r{^/}, '').gsub('/', '-').prepend('-')
+      ProjectNameResolver.resolve(@project_name, fallback: nil)
     end
   end
 

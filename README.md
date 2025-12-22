@@ -1,4 +1,4 @@
-# ClaudeUsage 🤖
+# ClaudeUsage
 
 [![CI](https://github.com/Shoebtamboli/claude_usage/actions/workflows/main.yml/badge.svg)](https://github.com/Shoebtamboli/claude_usage/actions/workflows/main.yml)
 [![Gem Version](https://badge.fury.io/rb/claude_usage.svg)](https://badge.fury.io/rb/claude_usage)
@@ -21,10 +21,12 @@ A Rails engine for tracking Claude Code token usage and costs in your Rails appl
 
 ## Installation
 
-Add this line to your application's Gemfile:
+Add this line to your application's Gemfile in the development group:
 
 ```ruby
-gem 'claude_usage'
+group :development do
+  gem 'claude_usage'
+end
 ```
 
 And then execute:
@@ -32,6 +34,8 @@ And then execute:
 ```bash
 bundle install
 ```
+
+> **Note:** This gem is designed for development environments to track your Claude Code usage while building your application. It's recommended to keep it in the development group unless you need production usage tracking.
 
 Or install it yourself as:
 
