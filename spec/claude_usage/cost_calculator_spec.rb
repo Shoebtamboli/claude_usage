@@ -3,11 +3,11 @@
 RSpec.describe ClaudeUsage::CostCalculator do
   let(:calculator) { described_class.new }
 
-  describe "#calculate_cost" do
-    context "when pre-calculated cost is available" do
-      it "returns the pre-calculated cost" do
+  describe '#calculate_cost' do
+    context 'when pre-calculated cost is available' do
+      it 'returns the pre-calculated cost' do
         entry = {
-          model: "claude-sonnet-4-20250514",
+          model: 'claude-sonnet-4-20250514',
           input_tokens: 1000,
           output_tokens: 500,
           cache_creation_tokens: 0,
@@ -19,13 +19,13 @@ RSpec.describe ClaudeUsage::CostCalculator do
       end
     end
 
-    context "when pricing data is not available" do
-      it "returns 0" do
+    context 'when pricing data is not available' do
+      it 'returns 0' do
         allow_any_instance_of(ClaudeUsage::LiteLLMPricingFetcher)
           .to receive(:get_model_pricing).and_return(nil)
 
         entry = {
-          model: "unknown-model",
+          model: 'unknown-model',
           input_tokens: 1000,
           output_tokens: 500,
           cache_creation_tokens: 0,
@@ -37,7 +37,7 @@ RSpec.describe ClaudeUsage::CostCalculator do
       end
     end
 
-    context "with tiered pricing" do
+    context 'with tiered pricing' do
       let(:pricing) do
         {
           input_cost_per_token: 0.000003,
@@ -54,9 +54,9 @@ RSpec.describe ClaudeUsage::CostCalculator do
           .to receive(:get_model_pricing).and_return(pricing)
       end
 
-      it "calculates cost with tokens below threshold" do
+      it 'calculates cost with tokens below threshold' do
         entry = {
-          model: "claude-sonnet-4",
+          model: 'claude-sonnet-4',
           input_tokens: 100_000,
           output_tokens: 50_000,
           cache_creation_tokens: 0,
@@ -68,9 +68,9 @@ RSpec.describe ClaudeUsage::CostCalculator do
         expect(calculator.calculate_cost(entry)).to be_within(0.0001).of(expected)
       end
 
-      it "calculates cost with tokens above threshold" do
+      it 'calculates cost with tokens above threshold' do
         entry = {
-          model: "claude-sonnet-4",
+          model: 'claude-sonnet-4',
           input_tokens: 250_000,
           output_tokens: 50_000,
           cache_creation_tokens: 0,
@@ -86,9 +86,9 @@ RSpec.describe ClaudeUsage::CostCalculator do
         expect(calculator.calculate_cost(entry)).to be_within(0.0001).of(expected)
       end
 
-      it "includes cache token costs" do
+      it 'includes cache token costs' do
         entry = {
-          model: "claude-sonnet-4",
+          model: 'claude-sonnet-4',
           input_tokens: 10_000,
           output_tokens: 5_000,
           cache_creation_tokens: 50_000,
@@ -96,9 +96,9 @@ RSpec.describe ClaudeUsage::CostCalculator do
           pre_calculated_cost: nil
         }
 
-        expected = (10_000 * 0.000003) + 
-                   (5_000 * 0.000015) + 
-                   (50_000 * 0.00000375) + 
+        expected = (10_000 * 0.000003) +
+                   (5_000 * 0.000015) +
+                   (50_000 * 0.00000375) +
                    (100_000 * 0.0000003)
 
         expect(calculator.calculate_cost(entry)).to be_within(0.0001).of(expected)

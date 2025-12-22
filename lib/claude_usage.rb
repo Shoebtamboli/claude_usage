@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require_relative "claude_usage/version"
+require_relative 'claude_usage/version'
 
 # Only require engine if Rails is defined
-require_relative "claude_usage/engine" if defined?(Rails)
+require_relative 'claude_usage/engine' if defined?(Rails)
 
 module ClaudeUsage
   class Error < StandardError; end
@@ -25,13 +25,11 @@ module ClaudeUsage
     def resolved_project_name
       return @project_name if @project_name
 
-      if defined?(Rails) && Rails.root
-        # Claude Code uses the absolute path with dashes as the folder name
-        # Remove leading slash, then replace remaining slashes with dashes, then prepend dash
-        Rails.root.to_s.sub(/^\//, '').gsub('/', '-').prepend('-')
-      else
-        nil
-      end
+      return unless defined?(Rails) && Rails.root
+
+      # Claude Code uses the absolute path with dashes as the folder name
+      # Remove leading slash, then replace remaining slashes with dashes, then prepend dash
+      Rails.root.to_s.sub(%r{^/}, '').gsub('/', '-').prepend('-')
     end
   end
 
@@ -53,8 +51,7 @@ module ClaudeUsage
 end
 
 # Load service objects
-require_relative "claude_usage/file_reader"
-require_relative "claude_usage/litellm_pricing_fetcher"
-require_relative "claude_usage/cost_calculator"
-require_relative "claude_usage/usage_aggregator"
-
+require_relative 'claude_usage/file_reader'
+require_relative 'claude_usage/litellm_pricing_fetcher'
+require_relative 'claude_usage/cost_calculator'
+require_relative 'claude_usage/usage_aggregator'

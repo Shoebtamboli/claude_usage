@@ -10,7 +10,7 @@ module ClaudeUsage
 
     def calculate_cost(entry)
       return entry[:pre_calculated_cost] if entry[:pre_calculated_cost]
-      
+
       # Skip if no model information
       return 0 if entry[:model].nil? || entry[:model].empty?
 
@@ -22,21 +22,21 @@ module ClaudeUsage
         model_pricing[:input_cost_per_token],
         model_pricing[:input_cost_per_token_above_200k]
       ) +
-      calculate_tiered_cost(
-        entry[:output_tokens],
-        model_pricing[:output_cost_per_token],
-        model_pricing[:output_cost_per_token_above_200k]
-      ) +
-      calculate_tiered_cost(
-        entry[:cache_creation_tokens],
-        model_pricing[:cache_creation_input_token_cost],
-        model_pricing[:cache_creation_cost_above_200k]
-      ) +
-      calculate_tiered_cost(
-        entry[:cache_read_tokens],
-        model_pricing[:cache_read_input_token_cost],
-        model_pricing[:cache_read_cost_above_200k]
-      )
+        calculate_tiered_cost(
+          entry[:output_tokens],
+          model_pricing[:output_cost_per_token],
+          model_pricing[:output_cost_per_token_above_200k]
+        ) +
+        calculate_tiered_cost(
+          entry[:cache_creation_tokens],
+          model_pricing[:cache_creation_input_token_cost],
+          model_pricing[:cache_creation_cost_above_200k]
+        ) +
+        calculate_tiered_cost(
+          entry[:cache_read_tokens],
+          model_pricing[:cache_read_input_token_cost],
+          model_pricing[:cache_read_cost_above_200k]
+        )
     end
 
     private

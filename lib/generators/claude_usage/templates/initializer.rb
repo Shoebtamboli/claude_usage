@@ -32,5 +32,3 @@ ClaudeUsage.configure do |config|
   # Enable in production if your certificates are up-to-date
   # config.verify_ssl = false
 end
-
-# After installation, verify auto-detection worked:

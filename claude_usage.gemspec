@@ -9,7 +9,8 @@ Gem::Specification.new do |spec|
   spec.email = ['shoebtamboli98@gmail.com']
 
   spec.summary = 'Track Claude Code token usage and costs in Rails applications'
-  spec.description = 'A Rails engine for monitoring Claude Code usage, calculating costs using LiteLLM pricing, and displaying usage analytics in your Rails app'
+  spec.description = 'A Rails engine for monitoring Claude Code usage, calculating costs using ' \
+                     'LiteLLM pricing, and displaying usage analytics in your Rails app'
   spec.homepage = 'https://github.com/Shoebtamboli/claude_usage'
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 3.2.0'

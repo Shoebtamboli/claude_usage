@@ -43,7 +43,9 @@ module ClaudeUsage
         output_tokens: entries.sum { |e| e[:output_tokens] },
         cache_creation_tokens: entries.sum { |e| e[:cache_creation_tokens] },
         cache_read_tokens: entries.sum { |e| e[:cache_read_tokens] },
-        total_tokens: entries.sum { |e| e[:input_tokens] + e[:output_tokens] + e[:cache_creation_tokens] + e[:cache_read_tokens] },
+        total_tokens: entries.sum do |e|
+          e[:input_tokens] + e[:output_tokens] + e[:cache_creation_tokens] + e[:cache_read_tokens]
+        end,
         cost: entries.sum { |e| @cost_calculator.calculate_cost(e) },
         models_used: entries.map { |e| e[:model] }.compact.uniq,
         request_count: entries.size

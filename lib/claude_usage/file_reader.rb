@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 require 'json'
-require 'set'
 
 module ClaudeUsage
   class FileReader
     CLAUDE_PATHS = [
-      File.expand_path("~/.config/claude/projects"),
-      File.expand_path("~/.claude/projects")
+      File.expand_path('~/.config/claude/projects'),
+      File.expand_path('~/.claude/projects')
     ].freeze
 
     def initialize(project_name: nil)
@@ -33,6 +32,7 @@ module ClaudeUsage
             if message_id && request_id
               unique_hash = "#{message_id}:#{request_id}"
               next if processed_hashes.include?(unique_hash)
+
               processed_hashes.add(unique_hash)
             end
 
