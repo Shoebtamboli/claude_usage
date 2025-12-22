@@ -62,12 +62,8 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true
 
-      - name: Install RuboCop
-        run: gem install rubocop rubocop-rspec
-
       - name: Run RuboCop
-        run: rubocop --parallel
-        continue-on-error: true
+        run: bundle exec rubocop --parallel
 
   build:
     runs-on: ubuntu-latest

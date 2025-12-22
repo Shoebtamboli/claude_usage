@@ -43,6 +43,22 @@ end
 
 # Mock Rails if not in a Rails environment
 unless defined?(Rails)
+  # Simple class to mock Rails.root.basename
+  class MockBasename
+    def to_s
+      'test-project'
+    end
+  end
+
+  # Simple class to mock Rails.root
+  class MockRoot
+    attr_reader :basename
+
+    def initialize
+      @basename = MockBasename.new
+    end
+  end
+
   module Rails
     class << self
       def cache
@@ -54,7 +70,7 @@ unless defined?(Rails)
       end
 
       def root
-        @root ||= OpenStruct.new(basename: OpenStruct.new(to_s: 'test-project'))
+        @root ||= MockRoot.new
       end
     end
   end

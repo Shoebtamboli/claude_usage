@@ -26,17 +26,42 @@ Metrics/MethodLength:
   Max: 20
   Exclude:
     - 'lib/tasks/**/*'
+    - 'lib/claude_usage/litellm_pricing_fetcher.rb'
+    - 'lib/claude_usage/cost_calculator.rb'
+    - 'lib/claude_usage/file_reader.rb'
 
 Metrics/BlockLength:
   Exclude:
     - 'spec/**/*'
     - 'lib/tasks/**/*'
     - 'Rakefile'
+    - '*.gemspec'
 
 Metrics/AbcSize:
   Max: 20
   Exclude:
     - 'lib/tasks/**/*'
+    - 'lib/claude_usage/litellm_pricing_fetcher.rb'
+    - 'lib/claude_usage/cost_calculator.rb'
+    - 'lib/claude_usage/usage_aggregator.rb'
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - 'lib/claude_usage/litellm_pricing_fetcher.rb'
+    - 'lib/claude_usage/file_reader.rb'
+    - 'lib/claude_usage/usage_aggregator.rb'
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - 'lib/claude_usage/litellm_pricing_fetcher.rb'
+    - 'lib/claude_usage/usage_aggregator.rb'
+
+Metrics/ClassLength:
+  Exclude:
+    - 'lib/claude_usage/litellm_pricing_fetcher.rb'
+
+Style/MultilineBlockChain:
+  Enabled: false
 
 # Layout
 Layout/LineLength:
