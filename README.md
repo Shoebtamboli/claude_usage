@@ -37,12 +37,6 @@ bundle install
 
 > **Note:** This gem is designed for development environments to track your Claude Code usage while building your application. It's recommended to keep it in the development group unless you need production usage tracking.
 
-Or install it yourself as:
-
-```bash
-gem install claude_usage
-```
-
 ## Quick Start
 
 After installing the gem, run the generator:

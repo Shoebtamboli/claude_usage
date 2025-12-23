@@ -46,6 +46,7 @@ module ClaudeUsage
 end
 
 # Load service objects
+require_relative 'claude_usage/formatters'
 require_relative 'claude_usage/file_reader'
 require_relative 'claude_usage/litellm_pricing_fetcher'
 require_relative 'claude_usage/cost_calculator'
