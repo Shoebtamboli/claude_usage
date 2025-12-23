@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0] - 2025-12-23
+## [0.1.2] - 2025-12-23
 
 ### Added
 - Initial release of claude_usage gem
@@ -48,6 +48,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Robust error handling with detailed server-side logging
 - DRY code with shared utilities for formatting and project detection
 
-[Unreleased]: https://github.com/Shoebtamboli/claude_usage/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Shoebtamboli/claude_usage/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Shoebtamboli/claude_usage/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Shoebtamboli/claude_usage/releases/tag/v0.1.2
 
