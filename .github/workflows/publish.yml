@@ -59,7 +59,8 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p ~/.gem
-          printf "---\n:github: Bearer %s\n" "${{ secrets.GITHUB_TOKEN }}" > ~/.gem/credentials
+          echo "---" > ~/.gem/credentials
+          echo ":github: Bearer ${{ secrets.GITHUB_TOKEN }}" >> ~/.gem/credentials
           chmod 0600 ~/.gem/credentials
           gem push --key github --host https://rubygems.pkg.github.com/Shoebtamboli claude_usage-*.gem || echo "⚠️ GitHub Packages push failed (optional)"
           rm -f ~/.gem/credentials
