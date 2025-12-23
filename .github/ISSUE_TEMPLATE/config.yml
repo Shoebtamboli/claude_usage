@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or Discussion
+    url: https://github.com/Shoebtamboli/claude_usage/discussions
+    about: Ask questions or discuss ideas (requires Discussions to be enabled)
+  - name: Documentation
+    url: https://github.com/Shoebtamboli/claude_usage/blob/main/README.md
+    about: Check the README for usage instructions and troubleshooting
