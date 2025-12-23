@@ -178,7 +178,34 @@ To install this gem onto your local machine, run `bundle exec rake install`.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/Shoebtamboli/claude_usage. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/Shoebtamboli/claude_usage/blob/main/CODE_OF_CONDUCT.md).
+We welcome contributions! Here's how you can help:
+
+### Reporting Bugs
+
+Found a bug? Please [create an issue](https://github.com/Shoebtamboli/claude_usage/issues/new/choose) using our Bug Report template.
+
+Before reporting:
+- Check [existing issues](https://github.com/Shoebtamboli/claude_usage/issues)
+- Review [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common solutions
+- Run `rake claude_usage:show_project` to verify your setup
+
+### Requesting Features
+
+Have an idea? [Submit a feature request](https://github.com/Shoebtamboli/claude_usage/issues/new/choose) using our Feature Request template.
+
+### Contributing Code
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes with tests
+4. Run tests: `bundle exec rspec`
+5. Run linter: `bundle exec rubocop`
+6. Commit your changes
+7. Push to your fork and submit a Pull Request
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+
+This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/Shoebtamboli/claude_usage/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -196,10 +223,10 @@ Everyone interacting in the ClaudeUsage project's codebases, issue trackers, cha
 ## Support
 
 If you find this gem useful, please consider:
-- ⭐ Starring the repository
-- 🐛 Reporting bugs
-- 💡 Suggesting new features
-- 🤝 Contributing code
+- ⭐ [Starring the repository](https://github.com/Shoebtamboli/claude_usage)
+- 🐛 [Reporting bugs](https://github.com/Shoebtamboli/claude_usage/issues/new/choose)
+- 💡 [Suggesting new features](https://github.com/Shoebtamboli/claude_usage/issues/new/choose)
+- 🤝 [Contributing code](CONTRIBUTING.md)
 
 ---
 
