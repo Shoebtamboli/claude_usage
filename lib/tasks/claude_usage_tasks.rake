@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative '../claude_usage/formatters'
+
 namespace :claude_usage do
   desc 'Show daily usage report'
   task daily: :environment do
@@ -63,14 +65,11 @@ namespace :claude_usage do
         puts '   Run: rake claude_usage:debug_pricing'
       end
 
-      puts "📊 Total Tokens:          #{totals[:total_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse}"
-      puts "   - Input:               #{totals[:total_input_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse}"
-      puts "   - Output:              #{totals[:total_output_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/,
-                                                                                       '\\1,').reverse}"
-      puts "   - Cache Creation:      #{totals[:total_cache_creation_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/,
-                                                                                               '\\1,').reverse}"
-      puts "   - Cache Read:          #{totals[:total_cache_read_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/,
-                                                                                           '\\1,').reverse}"
+      puts "📊 Total Tokens:          #{ClaudeUsage::Formatters.format_number(totals[:total_tokens])}"
+      puts "   - Input:               #{ClaudeUsage::Formatters.format_number(totals[:total_input_tokens])}"
+      puts "   - Output:              #{ClaudeUsage::Formatters.format_number(totals[:total_output_tokens])}"
+      puts "   - Cache Creation:      #{ClaudeUsage::Formatters.format_number(totals[:total_cache_creation_tokens])}"
+      puts "   - Cache Read:          #{ClaudeUsage::Formatters.format_number(totals[:total_cache_read_tokens])}"
       puts "📅 Days Active:           #{totals[:days_active]}"
       puts "📅 First Usage:           #{totals[:first_usage]}"
       puts "📅 Last Usage:            #{totals[:last_usage]}"

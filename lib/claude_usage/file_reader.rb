@@ -4,6 +4,8 @@ require 'json'
 
 module ClaudeUsage
   class FileReader
+    class InvalidProjectNameError < StandardError; end
+
     CLAUDE_PATHS = [
       File.expand_path('~/.config/claude/projects'),
       File.expand_path('~/.claude/projects')
@@ -12,6 +14,7 @@ module ClaudeUsage
     def initialize(project_name: nil)
       # Use provided name or auto-detect from Rails.root
       @project_name = project_name || ClaudeUsage.configuration.resolved_project_name
+      validate_project_name!
     end
 
     def read_usage_data
@@ -47,6 +50,24 @@ module ClaudeUsage
     end
 
     private
+
+    def validate_project_name!
+      return if @project_name.nil? # Allow nil for cases where no project is configured
+
+      # Prevent path traversal attacks by validating project name format
+      # Allow alphanumeric, dashes, underscores, and dots (for typical project names)
+      unless @project_name.match?(/\A[\w.-]+\z/)
+        raise InvalidProjectNameError,
+              "Invalid project name '#{@project_name}'. Only alphanumeric characters, " \
+              'dashes, underscores, and dots are allowed.'
+      end
+
+      # Prevent path traversal patterns
+      return unless @project_name.include?('..') || @project_name.start_with?('/')
+
+      raise InvalidProjectNameError,
+            "Invalid project name '#{@project_name}'. Path traversal patterns are not allowed."
+    end
 
     def claude_paths
       ClaudeUsage.configuration.claude_paths || CLAUDE_PATHS

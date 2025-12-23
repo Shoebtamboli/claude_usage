@@ -21,12 +21,9 @@ module ClaudeUsage
       private
 
       def detect_project_name
-        # Same logic as resolved_project_name in ClaudeUsage::Configuration
-        if defined?(Rails) && Rails.root
-          Rails.root.to_s.sub(%r{^/}, '').gsub('/', '-').prepend('-')
-        else
-          'your-project-name'
-        end
+        # Use shared resolver to avoid duplication
+        require_relative '../../claude_usage/project_name_resolver'
+        ClaudeUsage::ProjectNameResolver.resolve(nil, fallback: 'your-project-name')
       end
     end
   end

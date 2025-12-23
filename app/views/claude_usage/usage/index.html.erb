@@ -212,27 +212,27 @@
 
         <div class="stat-card">
           <div class="stat-label">Total Tokens</div>
-          <div class="stat-value"><%= (@totals[:total_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+          <div class="stat-value"><%= format_number(@totals[:total_tokens] || 0) %></div>
         </div>
 
         <div class="stat-card">
           <div class="stat-label">Input Tokens</div>
-          <div class="stat-value"><%= (@totals[:total_input_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+          <div class="stat-value"><%= format_number(@totals[:total_input_tokens] || 0) %></div>
         </div>
 
         <div class="stat-card">
           <div class="stat-label">Output Tokens</div>
-          <div class="stat-value"><%= (@totals[:total_output_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+          <div class="stat-value"><%= format_number(@totals[:total_output_tokens] || 0) %></div>
         </div>
 
         <div class="stat-card">
           <div class="stat-label">Cache Creation</div>
-          <div class="stat-value"><%= (@totals[:total_cache_creation_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+          <div class="stat-value"><%= format_number(@totals[:total_cache_creation_tokens] || 0) %></div>
         </div>
 
         <div class="stat-card">
           <div class="stat-label">Cache Read</div>
-          <div class="stat-value"><%= (@totals[:total_cache_read_tokens] || 0).to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></div>
+          <div class="stat-value"><%= format_number(@totals[:total_cache_read_tokens] || 0) %></div>
         </div>
 
         <div class="stat-card">
@@ -265,11 +265,11 @@
             <% @daily_usage.each do |day| %>
               <tr>
                 <td class="date-cell"><%= day[:date].strftime('%Y-%m-%d') %></td>
-                <td class="number-cell"><%= day[:input_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
-                <td class="number-cell"><%= day[:output_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
-                <td class="number-cell"><%= day[:cache_creation_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
-                <td class="number-cell"><%= day[:cache_read_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
-                <td class="number-cell"><%= day[:total_tokens].to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse %></td>
+                <td class="number-cell"><%= format_number(day[:input_tokens]) %></td>
+                <td class="number-cell"><%= format_number(day[:output_tokens]) %></td>
+                <td class="number-cell"><%= format_number(day[:cache_creation_tokens]) %></td>
+                <td class="number-cell"><%= format_number(day[:cache_read_tokens]) %></td>
+                <td class="number-cell"><%= format_number(day[:total_tokens]) %></td>
                 <td class="cost-cell">$<%= sprintf('%.4f', day[:cost]) %></td>
                 <td class="number-cell"><%= day[:request_count] %></td>
                 <td>
